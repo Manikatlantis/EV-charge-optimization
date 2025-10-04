@@ -1,0 +1,417 @@
+state-name,fuel-name,period,predicted_value
+Alabama,All Fuels,2025,42.49355198931289
+Alabama,All Fuels,2026,40.71345604755561
+Alabama,Coal,2025,12.79190257217033
+Alabama,Coal,2026,9.948995498133627
+Alabama,Natural Gas,2025,29.732851333190865
+Alabama,Natural Gas,2026,30.803818248294192
+Alabama,Petroleum,2025,0.0
+Alabama,Petroleum,2026,0.0
+Alaska,All Fuels,2025,2.6320843397141545
+Alaska,All Fuels,2026,2.6042479260912543
+Alaska,Coal,2025,1.0741338421391475
+Alaska,Coal,2026,1.0950269675093338
+Alaska,Natural Gas,2025,1.3212872999270502
+Alaska,Natural Gas,2026,1.2872764766299127
+Alaska,Petroleum,2025,0.23666302403536932
+Alaska,Petroleum,2026,0.2219442866217456
+Arizona,All Fuels,2025,40.79479138774195
+Arizona,All Fuels,2026,40.2740060738231
+Arizona,Coal,2025,20.996419996823988
+Arizona,Coal,2026,20.009819512125205
+Arizona,Natural Gas,2025,19.799137435211833
+Arizona,Natural Gas,2026,20.26913168990086
+Arizona,Petroleum,2025,0.0
+Arizona,Petroleum,2026,0.0
+Arkansas,All Fuels,2025,32.80185051749004
+Arkansas,All Fuels,2026,33.010822396068534
+Arkansas,Coal,2025,22.898141461221513
+Arkansas,Coal,2026,22.776196550066516
+Arkansas,Natural Gas,2025,9.98500275651304
+Arkansas,Natural Gas,2026,10.329220071419286
+Arkansas,Petroleum,2025,0.0
+Arkansas,Petroleum,2026,0.0
+California,All Fuels,2025,31.253377125971156
+California,All Fuels,2026,30.432285877205004
+California,Coal,2025,0.0
+California,Coal,2026,0.0
+California,Natural Gas,2025,32.893184415339874
+California,Natural Gas,2026,32.35318167792616
+California,Petroleum,2025,0.0
+California,Petroleum,2026,0.0
+Colorado,All Fuels,2025,30.27551326155617
+Colorado,All Fuels,2026,29.73999506905875
+Colorado,Coal,2025,22.870471952830712
+Colorado,Coal,2026,22.20324136250497
+Colorado,Natural Gas,2025,7.41367997746687
+Colorado,Natural Gas,2026,7.547798606292133
+Colorado,Petroleum,2025,0.0
+Colorado,Petroleum,2026,0.0
+Connecticut,All Fuels,2025,7.217647953045201
+Connecticut,All Fuels,2026,7.1535424900639555
+Connecticut,Coal,2025,0.0
+Connecticut,Coal,2026,0.0
+Connecticut,Natural Gas,2025,9.639040306923107
+Connecticut,Natural Gas,2026,9.955586835057375
+Connecticut,Petroleum,2025,0.0
+Connecticut,Petroleum,2026,0.0
+Delaware,All Fuels,2025,1.2880223113009492
+Delaware,All Fuels,2026,1.0797172372634236
+Delaware,Coal,2025,0.0
+Delaware,Coal,2026,0.0
+Delaware,Natural Gas,2025,2.615644558521808
+Delaware,Natural Gas,2026,2.6964261853727294
+Delaware,Petroleum,2025,0.0
+Delaware,Petroleum,2026,0.0
+District of Columbia,All Fuels,2025,0.0
+District of Columbia,All Fuels,2026,0.0
+District of Columbia,Coal,2025,0.0
+District of Columbia,Coal,2026,0.0
+District of Columbia,Natural Gas,2025,0.0023638936864243103
+District of Columbia,Natural Gas,2026,0.0023640072106098976
+District of Columbia,Petroleum,2025,0.0
+District of Columbia,Petroleum,2026,0.0
+Florida,All Fuels,2025,89.32828389098268
+Florida,All Fuels,2026,87.77911319996565
+Florida,Coal,2025,13.715007452379723
+Florida,Coal,2026,11.224569894629894
+Florida,Natural Gas,2025,86.34379678625737
+Florida,Natural Gas,2026,88.86369295111399
+Florida,Petroleum,2025,0.0
+Florida,Petroleum,2026,0.0
+Georgia,All Fuels,2025,36.837935521610234
+Georgia,All Fuels,2026,34.78862224520344
+Georgia,Coal,2025,8.212933515043005
+Georgia,Coal,2026,5.000947141894358
+Georgia,Natural Gas,2025,28.649220886432886
+Georgia,Natural Gas,2026,29.824445095712235
+Georgia,Petroleum,2025,0.0
+Georgia,Petroleum,2026,0.0
+Hawaii,All Fuels,2025,5.430529780591456
+Hawaii,All Fuels,2026,5.315219783552948
+Hawaii,Coal,2025,1.181566837503759
+Hawaii,Coal,2026,1.165180012232284
+Hawaii,Natural Gas,2025,0.0
+Hawaii,Natural Gas,2026,0.0
+Hawaii,Petroleum,2025,4.248963507704218
+Hawaii,Petroleum,2026,4.150040379372541
+Idaho,All Fuels,2025,1.9369463937507874
+Idaho,All Fuels,2026,2.008334645478328
+Idaho,Coal,2025,0.0
+Idaho,Coal,2026,0.0
+Idaho,Natural Gas,2025,1.9374605904974658
+Idaho,Natural Gas,2026,2.008905191682061
+Idaho,Petroleum,2025,0.0
+Idaho,Petroleum,2026,0.0
+Illinois,All Fuels,2025,52.18773363633636
+Illinois,All Fuels,2026,50.165764638310975
+Illinois,Coal,2025,42.79476026898101
+Illinois,Coal,2026,40.447909682604404
+Illinois,Natural Gas,2025,9.654025250826294
+Illinois,Natural Gas,2026,10.014263691102656
+Illinois,Petroleum,2025,0.0
+Illinois,Petroleum,2026,0.0
+Indiana,All Fuels,2025,63.65073501854113
+Indiana,All Fuels,2026,60.907992821107655
+Indiana,Coal,2025,49.71535307832983
+Indiana,Coal,2026,46.38873355908072
+Indiana,Natural Gas,2025,13.634219948066402
+Indiana,Natural Gas,2026,14.227336130692265
+Indiana,Petroleum,2025,0.3011616722606121
+Indiana,Petroleum,2026,0.29192279170779756
+Iowa,All Fuels,2025,20.80242714322503
+Iowa,All Fuels,2026,19.977856932958503
+Iowa,Coal,2025,18.264825334134684
+Iowa,Coal,2026,17.34274260955408
+Iowa,Natural Gas,2025,2.4782367560410137
+Iowa,Natural Gas,2026,2.5793043907893036
+Iowa,Petroleum,2025,0.0593647115756033
+Iowa,Petroleum,2026,0.05580956053907826
+Kansas,All Fuels,2025,18.578446170951565
+Kansas,All Fuels,2026,17.67688181359722
+Kansas,Coal,2025,17.303400494956804
+Kansas,Coal,2026,16.41906400236053
+Kansas,Natural Gas,2025,1.419835515687371
+Kansas,Natural Gas,2026,1.429716524571873
+Kansas,Petroleum,2025,0.0
+Kansas,Petroleum,2026,0.0
+Kentucky,All Fuels,2025,55.93655194768007
+Kentucky,All Fuels,2026,54.115817301085826
+Kentucky,Coal,2025,49.433166735395844
+Kentucky,Coal,2026,47.44502971960128
+Kentucky,Natural Gas,2025,6.737328621700499
+Kentucky,Natural Gas,2026,7.0519115387785405
+Kentucky,Petroleum,2025,0.0
+Kentucky,Petroleum,2026,0.0
+Louisiana,All Fuels,2025,31.07550842117689
+Louisiana,All Fuels,2026,30.56645054753426
+Louisiana,Coal,2025,7.391355602386284
+Louisiana,Coal,2026,6.557863058457542
+Louisiana,Natural Gas,2025,18.66139586317007
+Louisiana,Natural Gas,2026,18.882742468303377
+Louisiana,Petroleum,2025,5.022757451435666
+Louisiana,Petroleum,2026,5.125845533370523
+Maine,All Fuels,2025,0.0
+Maine,All Fuels,2026,0.0
+Maine,Coal,2025,0.00198929602129283
+Maine,Coal,2026,0.0
+Maine,Natural Gas,2025,0.0
+Maine,Natural Gas,2026,0.0
+Maine,Petroleum,2025,0.0
+Maine,Petroleum,2026,0.0
+Maryland,All Fuels,2025,6.018405550195439
+Maryland,All Fuels,2026,4.865314636078892
+Maryland,Coal,2025,1.596867262757769
+Maryland,Coal,2026,0.3528509833895441
+Maryland,Natural Gas,2025,5.290079057942421
+Maryland,Natural Gas,2026,5.502728440963153
+Maryland,Petroleum,2025,0.0
+Maryland,Petroleum,2026,0.0
+Massachusetts,All Fuels,2025,1.9755263330187063
+Massachusetts,All Fuels,2026,1.009936546246763
+Massachusetts,Coal,2025,0.0
+Massachusetts,Coal,2026,0.0
+Massachusetts,Natural Gas,2025,7.526247962788105
+Massachusetts,Natural Gas,2026,7.495636081248122
+Massachusetts,Petroleum,2025,0.0
+Massachusetts,Petroleum,2026,0.0
+Michigan,All Fuels,2025,48.84380000828378
+Michigan,All Fuels,2026,47.6777011237823
+Michigan,Coal,2025,31.58166135198917
+Michigan,Coal,2026,29.893931622473247
+Michigan,Natural Gas,2025,15.842320238980165
+Michigan,Natural Gas,2026,16.323525249839008
+Michigan,Petroleum,2025,1.419818377870314
+Michigan,Petroleum,2026,1.4602442061032832
+Minnesota,All Fuels,2025,19.203761222370076
+Minnesota,All Fuels,2026,18.49633557676293
+Minnesota,Coal,2025,14.37513418039407
+Minnesota,Coal,2026,13.508315426198578
+Minnesota,Natural Gas,2025,5.12933238752737
+Minnesota,Natural Gas,2026,5.329888946263793
+Minnesota,Petroleum,2025,0.0
+Minnesota,Petroleum,2026,0.0
+Mississippi,All Fuels,2025,25.06993964170136
+Mississippi,All Fuels,2026,25.082075827288726
+Mississippi,Coal,2025,1.9587905089917967
+Mississippi,Coal,2026,1.2940501447274073
+Mississippi,Natural Gas,2025,23.960485981672946
+Mississippi,Natural Gas,2026,24.734135306450753
+Mississippi,Petroleum,2025,0.0
+Mississippi,Petroleum,2026,0.0
+Missouri,All Fuels,2025,60.45582424425925
+Missouri,All Fuels,2026,59.77972958779333
+Missouri,Coal,2025,56.730792440576806
+Missouri,Coal,2026,55.96615887887879
+Missouri,Natural Gas,2025,3.7449214851710337
+Missouri,Natural Gas,2026,3.845794985664611
+Missouri,Petroleum,2025,0.0
+Missouri,Petroleum,2026,0.0
+Montana,All Fuels,2025,13.148783565775261
+Montana,All Fuels,2026,12.881646096871123
+Montana,Coal,2025,11.949949538907276
+Montana,Coal,2026,11.664615726468924
+Montana,Natural Gas,2025,0.4363891985063759
+Montana,Natural Gas,2026,0.4554209921885075
+Montana,Petroleum,2025,0.7624448105068886
+Montana,Petroleum,2026,0.7616093652946478
+Nebraska,All Fuels,2025,22.71278897154386
+Nebraska,All Fuels,2026,22.758520885660346
+Nebraska,Coal,2025,22.107745275119107
+Nebraska,Coal,2026,22.138834530795314
+Nebraska,Natural Gas,2025,0.5837601172153342
+Nebraska,Natural Gas,2026,0.5987790727928264
+Nebraska,Petroleum,2025,0.021283425168462156
+Nebraska,Petroleum,2026,0.020907120133911272
+Nevada,All Fuels,2025,9.340754663461894
+Nevada,All Fuels,2026,8.75815456178384
+Nevada,Coal,2025,0.0
+Nevada,Coal,2026,0.0
+Nevada,Natural Gas,2025,12.53404525357314
+Nevada,Natural Gas,2026,12.761763923859405
+Nevada,Petroleum,2025,0.0
+Nevada,Petroleum,2026,0.0
+New Hampshire,All Fuels,2025,1.0375291718528388
+New Hampshire,All Fuels,2026,0.7996097493454499
+New Hampshire,Coal,2025,0.0
+New Hampshire,Coal,2026,0.0
+New Hampshire,Natural Gas,2025,2.1116858584059415
+New Hampshire,Natural Gas,2026,2.1398262364908334
+New Hampshire,Petroleum,2025,0.0
+New Hampshire,Petroleum,2026,0.0
+New Jersey,All Fuels,2025,14.368188689299984
+New Jersey,All Fuels,2026,14.168206719902173
+New Jersey,Coal,2025,0.0
+New Jersey,Coal,2026,0.0
+New Jersey,Natural Gas,2025,17.16339131782479
+New Jersey,Natural Gas,2026,17.591671915060715
+New Jersey,Petroleum,2025,0.0
+New Jersey,Petroleum,2026,0.0
+New Mexico,All Fuels,2025,17.134818578737395
+New Mexico,All Fuels,2026,16.43317060144227
+New Mexico,Coal,2025,11.15643806257799
+New Mexico,Coal,2026,10.29695739624026
+New Mexico,Natural Gas,2025,5.902977680115043
+New Mexico,Natural Gas,2026,6.0586856603717365
+New Mexico,Petroleum,2025,0.07540272548177995
+New Mexico,Petroleum,2026,0.07752742637023058
+New York,All Fuels,2025,13.25079856307184
+New York,All Fuels,2026,11.516308289626522
+New York,Coal,2025,0.0
+New York,Coal,2026,0.0
+New York,Natural Gas,2025,26.575565472380845
+New York,Natural Gas,2026,26.91756718314093
+New York,Petroleum,2025,0.0
+New York,Petroleum,2026,0.0
+North Carolina,All Fuels,2025,35.98272717906366
+North Carolina,All Fuels,2026,34.24185623533231
+North Carolina,Coal,2025,12.258102342761049
+North Carolina,Coal,2026,9.447667137430471
+North Carolina,Natural Gas,2025,23.57723113811744
+North Carolina,Natural Gas,2026,24.655096297051387
+North Carolina,Petroleum,2025,0.14739395673634093
+North Carolina,Petroleum,2026,0.13909308408086218
+North Dakota,All Fuels,2025,27.634786757714892
+North Dakota,All Fuels,2026,27.475512985750413
+North Dakota,Coal,2025,26.838302680715913
+North Dakota,Coal,2026,26.64000661753721
+North Dakota,Natural Gas,2025,0.7723688560024016
+North Dakota,Natural Gas,2026,0.8118604078286609
+North Dakota,Petroleum,2025,0.024115554701918618
+North Dakota,Petroleum,2026,0.02364631482037871
+Ohio,All Fuels,2025,57.26330937503735
+Ohio,All Fuels,2026,53.92088612232237
+Ohio,Coal,2025,31.157773491739135
+Ohio,Coal,2026,26.634626088974983
+Ohio,Natural Gas,2025,24.205775399244885
+Ohio,Natural Gas,2026,25.339475110992225
+Ohio,Petroleum,2025,1.8997605413537144
+Ohio,Petroleum,2026,1.9467849806429598
+Oklahoma,All Fuels,2025,26.61838590883781
+Oklahoma,All Fuels,2026,25.552124212885246
+Oklahoma,Coal,2025,8.499452786556958
+Oklahoma,Coal,2026,7.157178929696329
+Oklahoma,Natural Gas,2025,18.11900462131416
+Oklahoma,Natural Gas,2026,18.39689770917198
+Oklahoma,Petroleum,2025,0.0
+Oklahoma,Petroleum,2026,0.0
+Oregon,All Fuels,2025,8.60296045092064
+Oregon,All Fuels,2026,8.627926427228637
+Oregon,Coal,2025,0.7079313558951412
+Oregon,Coal,2026,0.5627113440491485
+Oregon,Natural Gas,2025,7.908129924460297
+Oregon,Natural Gas,2026,8.080201099188798
+Oregon,Petroleum,2025,0.0
+Oregon,Petroleum,2026,0.0
+Pennsylvania,All Fuels,2025,66.21808989724923
+Pennsylvania,All Fuels,2026,63.58282532469275
+Pennsylvania,Coal,2025,18.22886655234288
+Pennsylvania,Coal,2026,13.58529791167166
+Pennsylvania,Natural Gas,2025,49.07219632284614
+Pennsylvania,Natural Gas,2026,51.244499699943844
+Pennsylvania,Petroleum,2025,0.0
+Pennsylvania,Petroleum,2026,0.0
+Rhode Island,All Fuels,2025,3.089384231426237
+Rhode Island,All Fuels,2026,3.108561359757921
+Rhode Island,Coal,2025,0.0
+Rhode Island,Coal,2026,0.0
+Rhode Island,Natural Gas,2025,3.0594552893686426
+Rhode Island,Natural Gas,2026,3.0779088007210618
+Rhode Island,Petroleum,2025,0.029928944074852915
+Rhode Island,Petroleum,2026,0.030652558092622018
+South Carolina,All Fuels,2025,22.697789871582245
+South Carolina,All Fuels,2026,21.92624786862075
+South Carolina,Coal,2025,10.921253919094852
+South Carolina,Coal,2026,9.688524910210617
+South Carolina,Natural Gas,2025,11.754239945062068
+South Carolina,Natural Gas,2026,12.227454344864668
+South Carolina,Petroleum,2025,0.02229591673462039
+South Carolina,Petroleum,2026,0.010268507060388288
+South Dakota,All Fuels,2025,2.219127020129605
+South Dakota,All Fuels,2026,2.1534475650456955
+South Dakota,Coal,2025,1.635706858405939
+South Dakota,Coal,2026,1.5488612364908363
+South Dakota,Natural Gas,2025,0.5784881014635843
+South Dakota,Natural Gas,2026,0.6006549099532137
+South Dakota,Petroleum,2025,0.00493206227735099
+South Dakota,Petroleum,2026,0.003931417657410119
+Tennessee,All Fuels,2025,15.843399041932571
+Tennessee,All Fuels,2026,14.012193725052384
+Tennessee,Coal,2025,8.994572390316534
+Tennessee,Coal,2026,6.85480960453242
+Tennessee,Natural Gas,2025,6.818907469977262
+Tennessee,Natural Gas,2026,7.1372903544787505
+Tennessee,Petroleum,2025,0.029919390960987613
+Tennessee,Petroleum,2026,0.02009398720975142
+Texas,All Fuels,2025,188.32429264346138
+Texas,All Fuels,2026,186.31762527327373
+Texas,Coal,2025,99.01416727790911
+Texas,Coal,2026,96.59394118906403
+Texas,Natural Gas,2025,90.18563447032079
+Texas,Natural Gas,2026,90.7295907585733
+Texas,Petroleum,2025,0.0
+Texas,Petroleum,2026,0.0
+United States,All Fuels,2025,1449.7028331295733
+United States,All Fuels,2026,1407.39963662019
+United States,Coal,2025,770.245411325508
+United States,Coal,2026,713.9160410816694
+United States,Natural Gas,2025,691.8417633811332
+United States,Natural Gas,2026,709.8885215450064
+United States,Petroleum,2025,0.0
+United States,Petroleum,2026,0.0
+Utah,All Fuels,2025,27.10908737787031
+Utah,All Fuels,2026,26.689214206103316
+Utah,Coal,2025,22.399420577535693
+Utah,Coal,2026,21.819532687111177
+Utah,Natural Gas,2025,4.68984223524609
+Utah,Natural Gas,2026,4.850645230310306
+Utah,Petroleum,2025,0.01982435001502192
+Utah,Petroleum,2026,0.01903604892913857
+Vermont,All Fuels,2025,0.0
+Vermont,All Fuels,2026,0.0
+Vermont,Coal,2025,0.0
+Vermont,Coal,2026,0.0
+Vermont,Natural Gas,2025,0.0
+Vermont,Natural Gas,2026,0.0
+Vermont,Petroleum,2025,0.0
+Vermont,Petroleum,2026,0.0
+Virginia,All Fuels,2025,21.59392694094163
+Virginia,All Fuels,2026,20.715812495729324
+Virginia,Coal,2025,0.0
+Virginia,Coal,2026,0.0
+Virginia,Natural Gas,2025,24.963723547233712
+Virginia,Natural Gas,2026,26.030836275762795
+Virginia,Petroleum,2025,0.0
+Virginia,Petroleum,2026,0.0
+Washington,All Fuels,2025,9.150692320400026
+Washington,All Fuels,2026,8.982273445770204
+Washington,Coal,2025,3.366514859221411
+Washington,Coal,2026,3.090339321215538
+Washington,Natural Gas,2025,5.829109567964281
+Washington,Natural Gas,2026,5.942749797974159
+Washington,Petroleum,2025,0.0
+Washington,Petroleum,2026,0.0
+West Virginia,All Fuels,2025,50.86204853744812
+West Virginia,All Fuels,2026,49.30146125906731
+West Virginia,Coal,2025,49.744574135413586
+West Virginia,Coal,2026,48.1408424898068
+West Virginia,Natural Gas,2025,1.03860788265591
+West Virginia,Natural Gas,2026,1.085594650671709
+West Virginia,Petroleum,2025,0.07886684531524946
+West Virginia,Petroleum,2026,0.07502445538435154
+Wisconsin,All Fuels,2025,33.11546595192908
+Wisconsin,All Fuels,2026,32.55050342675645
+Wisconsin,Coal,2025,23.609942601013017
+Wisconsin,Coal,2026,22.684102442079165
+Wisconsin,Natural Gas,2025,9.333872803596705
+Wisconsin,Natural Gas,2026,9.709147857890912
+Wisconsin,Petroleum,2025,0.17165067170264692
+Wisconsin,Petroleum,2026,0.15725326005408036
+Wyoming,All Fuels,2025,36.63080341109048
+Wyoming,All Fuels,2026,36.249054552255416
+Wyoming,Coal,2025,36.32686997557835
+Wyoming,Coal,2026,35.93475388377192
+Wyoming,Natural Gas,2025,0.2685047872011701
+Wyoming,Natural Gas,2026,0.2788153123739221
+Wyoming,Petroleum,2025,0.03542829876818748
+Wyoming,Petroleum,2026,0.03548498781063565

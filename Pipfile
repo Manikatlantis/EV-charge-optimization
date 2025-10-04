@@ -15,6 +15,7 @@ matplotlib = "*"
 geopandas = "*"
 shapely = "*"
 geopy = "*"
+flask-cors = "*"
 
 [dev-packages]
 

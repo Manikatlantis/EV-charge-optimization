@@ -6,6 +6,8 @@ import { carObjectSchema } from "./zodSchemas";
 
 type FormValues = z.infer<typeof carObjectSchema>;
 
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'https://flask.prathamvadhulas.com';
+
 export async function sendUserSelection ( carData: FormValues )
 {
     const sendUserSelectionResult = carObjectSchema.safeParse( carData );
@@ -18,7 +20,7 @@ export async function sendUserSelection ( carData: FormValues )
             const carNameWithoutSpace = sendUserSelectionResult.data.carModel.replace( /\s+/g, "" );
 
             // Make a GET request with query parameters
-            const response = await fetch( `https://flask.prathamvadhulas.com/get_least_co2_emissions?lat=${ sendUserSelectionResult.data.latitude }&lon=${ sendUserSelectionResult.data.longitude }&car_name=${ carNameWithoutSpace }`, {
+            const response = await fetch( `${ API_BASE }/get_least_co2_emissions?lat=${ sendUserSelectionResult.data.latitude }&lon=${ sendUserSelectionResult.data.longitude }&car_name=${ carNameWithoutSpace }`, {
                 method: 'GET',
             } );
 

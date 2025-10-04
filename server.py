@@ -1,4 +1,5 @@
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 import os
 import requests
 from dotenv import load_dotenv
@@ -9,7 +10,14 @@ from collections import defaultdict
 import pandas as pd
 
 
-df = pd.read_csv("predicted_data/co2_per_kwh_2025.csv")
+def load_intensity_df(year: int = 2025) -> pd.DataFrame:
+    # Try year-specific file then fallback
+    year_path = f"predicted_data/co2_per_kwh_{year}.csv"
+    default_path = "predicted_data/co2_per_kwh_2025.csv"
+    path = year_path if os.path.exists(year_path) else default_path
+    return pd.read_csv(path)
+
+df = load_intensity_df(2025)
 
 
 fuel_mapping = {
@@ -24,6 +32,7 @@ fuel_mapping = {
 load_dotenv()
 
 app = Flask(__name__)
+CORS(app)
 
 # Load API key from .env
 API_KEY_RATES = os.getenv("OPENEI_API_KEY_RATES")
@@ -102,7 +111,11 @@ def get_least_co2_emissions():
     longitude = request.args.get("lon", -84.3798137, type=float)
 
     car_name = request.args.get("car_name", "TeslaModel3", type=str)
+    year = request.args.get("year", 2025, type=int)
     print(car_name)
+    # Reload intensity table if year differs
+    global df
+    df = load_intensity_df(year)
     daily_mix = get_hourly_mix()
     state = get_state_from_coordinates(latitude, longitude, GOOG_API)
     final_mix = []
@@ -153,7 +166,14 @@ def get_least_co2_emissions():
 
         range_of_sums = [min_index - 9, min_index]
 
-    return jsonify({"mix": final_mix, "state": state, "least_co2_emissions": min_sum, "least_co2_range": range_of_sums, "car_name": car_name})
+    return jsonify({
+        "mix": final_mix,
+        "state": state,
+        "least_co2_emissions": min_sum,
+        "least_co2_range": range_of_sums,
+        "car_name": car_name,
+        "year": year,
+    })
 
 
 def get_co2_emissions():

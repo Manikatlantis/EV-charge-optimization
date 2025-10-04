@@ -51,3 +51,15 @@ With additional time and resources, Eco-Charge could be enhanced by:
 3. Integrating with smart home devices or EV apps (e.g., Tesla) to automate optimal charging schedules based on real-time grid conditions.
 4. Scaling up the tool for commercial use by businesses aiming to reduce their carbon footprint.
 5. Allowing users to compare suggested time ranges and select alternative time slots based on personal convenience.
+
+## Retraining Pipeline (new)
+
+- Location: `pipeline/`
+- Steps:
+  - Ensure `.env` has a valid EIA API key in `OPENEI_API_KEY_MIX`.
+  - Run: `python -m pipeline.run_pipeline` from the `eco-charge/` directory.
+  - Outputs: `runs/retrain-YYYY-MM-DD/` with raw data, predicted CSVs, visuals, and a REPORT.md. The latest normalized file is mirrored into `predicted_data/co2_per_kwh_<YEAR>.csv`.
+- Backend improvement:
+  - `GET /get_least_co2_emissions` now accepts an optional `year` query param and enables CORS.
+- Frontend improvement:
+  - Configure `NEXT_PUBLIC_API_BASE` to point to your Flask server (e.g., `http://127.0.0.1:5000`).

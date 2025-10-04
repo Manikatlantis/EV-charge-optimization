@@ -1,0 +1,13 @@
+Raw data: 
+ - /Users/maniksharma/Desktop/HACK HARVARD/eco-charge/runs/retrain-2025-10-04/data/raw/annual_consumption.json
+ - /Users/maniksharma/Desktop/HACK HARVARD/eco-charge/runs/retrain-2025-10-04/data/raw/co2_emissions_aggregates.json
+
+Predictions: 
+ - /Users/maniksharma/Desktop/HACK HARVARD/eco-charge/runs/retrain-2025-10-04/data/predicted/co2_emissions_forecast_2025_2026.csv
+ - /Users/maniksharma/Desktop/HACK HARVARD/eco-charge/runs/retrain-2025-10-04/data/predicted/co2_per_kwh_2025.csv
+ - /Users/maniksharma/Desktop/HACK HARVARD/eco-charge/runs/retrain-2025-10-04/data/predicted/co2_per_kwh_2026.csv
+ - /Users/maniksharma/Desktop/HACK HARVARD/eco-charge/runs/retrain-2025-10-04/data/predicted/predicted_energy_production_2025_2026.csv
+
+Visuals: 
+ - /Users/maniksharma/Desktop/HACK HARVARD/eco-charge/runs/retrain-2025-10-04/visuals/GA_Coal_CO2_Forecast.png
+ - /Users/maniksharma/Desktop/HACK HARVARD/eco-charge/runs/retrain-2025-10-04/visuals/NY_NG_Energy_Forecast.png
