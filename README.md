@@ -1,65 +1,149 @@
+# Eco-Charge Data & Forecasting Pipeline
 
-# Eco-charge  
-A Green-time to Charge! - [https://energyhack-2025-hackathon.vercel.app/](https://energyhack-2025-hackathon.vercel.app/)
+This repository contains the assets that power the Eco-Charge prototype:
 
-## Introduction
+* a lightweight Flask backend (`server.py`) that answers forecasting queries for the frontend dashboard,
+* a retraining pipeline (`pipeline/`) that refreshes Energy Information Administration (EIA) data and produces new forecasts, and
+* the latest run artifacts generated with the refreshed EIA API key.
 
-Eco-charge is a project aimed at reducing CO2 emissions associated with EV charging by optimizing charging times through ‘Energy Mix’ prediction. While electric vehicles (EVs) are recognized as environmentally friendly alternatives to internal combustion engine (ICE) vehicles due to their lack of tailpipe emissions, the lifecycle emissions of EVs (including manufacturing, usage, and disposal) are often overlooked. A significant portion of EV use-phase emissions originates from charging, which remains heavily reliant on non-renewable sources in the USA.
+The sections below explain how to configure the environment, rerun the pipeline, and understand exactly which files were created during the latest retrain.
 
-R3charge addresses this issue by creating a tool that helps users understand and minimize the CO2 emissions associated with charging their EVs. By leveraging real-time data on the ‘Energy MIX‘ at a given location and predicting future energy mixes using machine learning, Eco-Charge provides the best times throughout the day to charge electric vehicles.
+---
 
-Most of the use-phase emissions associated with EVs come from recharging from the grid. In the USA, approximately 60% of grid electricity is generated from non-renewable, carbon-intensive sources. However, the MIX of energy sources (solar, wind, nuclear, natural gas, or coal) dynamically changes daily based on supply and demand. This means that during certain times of the day, such as when the share of renewables in the ‘MIX’ is high, electricity sent to homes is less carbon-intensive, and vice-versa.
+## 1. Project structure
 
-Using a decade of data from the US Energy Information Administration (EIA), including electricity generation MIX and carbon emission statistics, Eco-Charge employs machine learning to forecast the carbon intensity of various energy sources in 2025. Coupled with real-time generation MIX data from the EIA, this tool recommends the time of day where charging an EV would result in the least upstream CO2e emissions and provides cost estimates. This approach enables EV users to make their use-phase as environmentally friendly as possible.
+```
+EV-charge-optimization/
+├── pipeline/                     # New modular retraining workflow
+│   ├── data_fetch.py             # Fetches raw EIA CO2 + consumption datasets
+│   ├── training.py               # Fits Ridge models and writes forecast CSVs
+│   ├── visualize.py              # Generates sample PNGs for QA
+│   └── run_pipeline.py           # Orchestrates a full retraining run
+├── runs/
+│   └── retrain-2025-10-04/       # First run executed with the new API key
+│       ├── data/
+│       │   ├── raw/
+│       │   │   ├── annual_consumption.json
+│       │   │   └── co2_emissions_aggregates.json
+│       │   └── predicted/
+│       │       ├── co2_emissions_forecast_2025_2026.csv
+│       │       ├── predicted_energy_production_2025_2026.csv
+│       │       ├── co2_per_kwh_2025.csv
+│       │       └── co2_per_kwh_2026.csv
+│       ├── visuals/
+│       │   ├── GA_Coal_CO2_Forecast.png
+│       │   └── NY_NG_Energy_Forecast.png
+│       ├── REPORT.md             # Human-readable run summary
+│       └── RUN_MANIFEST.txt      # Machine list of artifacts
+├── json_data/
+│   ├── annual_MIX.json           # Mirrors the new annual consumption pull
+│   ├── co2_data.json             # Mirrors the new CO2 aggregates pull
+│   └── data.json                 # Legacy frontend payload (unchanged)
+├── predicted_data/
+│   ├── co2_per_kwh_2025.csv      # Latest normalized intensities mirrored for the API
+│   └── co2_per_kwh_2026.csv
+├── server.py                     # Flask API (now year-aware)
+├── frontend-energyhack-2025/     # Next.js UI (configure `NEXT_PUBLIC_API_BASE`)
+├── Pipfile / Pipfile.lock        # Python 3.12 environment
+└── README.md                     # You are here
+```
 
-## Objectives
+> ✅ The legacy forecast PNG/CSV files that lived in `predicted_data/` have been removed; only the current normalized intensity tables remain. Historical results are preserved under `runs/retrain-2025-10-04/data/predicted/` for reference.
 
-- Analyse the CO2 emissions associated with electricity generation in the U.S., depending on the location.
-- Forecast future emissions trends for major energy sources like coal and natural gas.
-- Provide ‘green’ charging time recommendations to the user for reducing EV charging-related emissions by optimizing charging times.
-- Create a user-friendly website to display this data efficiently, detailing the best charging start times and durations based on user input.
+---
 
-## Data Collection
+## 2. Environment setup
 
-Data was sourced from the U.S. Energy Information Administration (EIA), which provides historical energy generation statistics by state and energy source. The dataset spans residential electricity generation from 2010 to 2020. This data includes the percentage contribution of various electricity generation sources (e.g., solar, wind, coal) for different locations throughout the USA. Additionally, it provides estimates of CO2 emissions caused per kWh usage of different sources such as coal, natural gas, and solar power.
+1. **Python**: use Python 3.12 (the Pipfile pins compatible versions).
+2. **Install deps**:
+   ```bash
+   pipenv install --dev
+   ```
+3. **Environment variables**: create `.env` in the repo root with the following keys:
+   ```dotenv
+   OPENEI_API_KEY_MIX=your_eia_key_here   # Used for both mix + CO2 pulls
+   OPENEI_API_KEY_RATES=optional_rates_key
+   GOOG_API=google_geocode_api_key        # Only required for reverse geocoding
+   ```
 
-Through this data, the real-time energy MIX for different locations can be tracked and retrieved. For example, on January 20, 2025, in Midtown, Atlanta, GA, the energy MIX could be 90% from coal burning and 10% from solar energy.
+---
 
-## Methodology
+## 3. Running the retraining pipeline
 
-The data collected was used to calculate the total CO2 emissions associated with the energy MIX (through machine learning and predictions from current and past data) to determine the most eco-friendly time to charge an EV for a given location and time.
+The new modular pipeline is designed to be re-runnable and to snapshot every execution under `runs/`.
 
-### Example Calculation
+```bash
+pipenv run python -m pipeline.run_pipeline
+```
 
-Let’s say that the energy MIX sent to Midtown, Atlanta, at 7 PM on January 20, 2025, is 90% coal and 10% solar energy. The CO2 emissions per kWh for coal are represented as \( a \), and for solar, as \( b \). If an EV has a battery capacity of 50 kWh and the charger provides 5 kW per hour, the battery will take 10 hours to fully recharge. <br/>
+What happens during a run:
 
-The total carbon emission (in metric tonnes) for 1 hour of charging with this energy MIX is calculated as:
+1. **`pipeline/data_fetch.py`** downloads the annual CO2 and consumption endpoints from the EIA v2 API using the key in `.env`. The JSON payloads land in `runs/<date>/data/raw/` and are mirrored to `json_data/` for backwards compatibility with the existing frontend.
+2. **`pipeline/training.py`** trains simple per-state/per-fuel Ridge models, forecasting the current and next year. It writes:
+   * `co2_emissions_forecast_<Y0>_<Y1>.csv`
+   * `predicted_energy_production_<Y0>_<Y1>.csv`
+   * `co2_per_kwh_<YEAR>.csv` for each forecast year
+3. **`pipeline/visualize.py`** creates quick diagnostic plots (Georgia coal CO₂, New York NG energy) that appear in `runs/<date>/visuals/`.
+4. The orchestrator copies the most recent `co2_per_kwh_<YEAR>.csv` into `predicted_data/` so the Flask server can serve it immediately.
+5. A `RUN_MANIFEST.txt` and `REPORT.md` summarize the run. Keep these for provenance.
 
-![Alt text](https://imgur.com/pm2URTc.jpeg)
+To inspect older runs, just look at the timestamped folder under `runs/`. Running the pipeline again will create a new folder without touching prior ones.
 
+---
 
-Using this approach, the total carbon emission for charging an EV (across 5 car models) is dynamically calculated based on the predicted energy MIX changes. The tool recommends the best charging times depending on the total charging hours required for a full battery capacity.
+## 4. Backend usage (`server.py`)
 
-This data is visualized on a custom-made website where users can select their EV model and location to find the optimal ‘green’ time for recharging their vehicles.
+* Launch locally with:
+  ```bash
+  pipenv run flask --app server run --reload
+  ```
+* `GET /get_least_co2_emissions?lat=...&lon=...&car_name=...&year=2026` now accepts a `year` parameter and dynamically loads `predicted_data/co2_per_kwh_<YEAR>.csv`.
+* The endpoint also fetches fresh hourly mix data via the same EIA key. Make sure the `.env` file is present before starting the server.
 
-## Future Work
+---
 
-With additional time and resources, Eco-Charge could be enhanced by:
+## 5. Frontend integration
 
-1. Incorporating advanced AI techniques for more accurate forecasting.
-2. Expanding coverage to include global energy systems beyond the U.S.
-3. Integrating with smart home devices or EV apps (e.g., Tesla) to automate optimal charging schedules based on real-time grid conditions.
-4. Scaling up the tool for commercial use by businesses aiming to reduce their carbon footprint.
-5. Allowing users to compare suggested time ranges and select alternative time slots based on personal convenience.
+The Next.js project in `frontend-energyhack-2025/` expects an environment variable pointing at the Flask API:
 
-## Retraining Pipeline (new)
+```bash
+NEXT_PUBLIC_API_BASE=http://127.0.0.1:5000
+```
 
-- Location: `pipeline/`
-- Steps:
-  - Ensure `.env` has a valid EIA API key in `OPENEI_API_KEY_MIX`.
-  - Run: `python -m pipeline.run_pipeline` from the `eco-charge/` directory.
-  - Outputs: `runs/retrain-YYYY-MM-DD/` with raw data, predicted CSVs, visuals, and a REPORT.md. The latest normalized file is mirrored into `predicted_data/co2_per_kwh_<YEAR>.csv`.
-- Backend improvement:
-  - `GET /get_least_co2_emissions` now accepts an optional `year` query param and enables CORS.
-- Frontend improvement:
-  - Configure `NEXT_PUBLIC_API_BASE` to point to your Flask server (e.g., `http://127.0.0.1:5000`).
+After configuring, start the UI with `npm install && npm run dev` from that directory.
+
+---
+
+## 6. Data management checklist
+
+* ✅ **New artifacts to keep**
+  * `runs/retrain-2025-10-04/**` (raw pulls, forecasts, plots, manifest, report)
+  * `json_data/annual_MIX.json`
+  * `json_data/co2_data.json`
+  * `predicted_data/co2_per_kwh_2025.csv`
+  * `predicted_data/co2_per_kwh_2026.csv`
+* ❌ **Old artifacts removed**
+  * Legacy PNGs (`ArizonaSun.png`, `GeorgiaCoal.png`, `Indiana_NG.png`, `New_york_NG.png`)
+  * Outdated CSVs (`co2_emissions_data.csv`, `co2_emissions_forecast_2023_2025.csv`, `predicted_energy_production_2023_2025.csv`)
+
+If you need a clean slate before retraining, you can archive or delete individual folders under `runs/` after copying the report you care about.
+
+---
+
+## 7. Troubleshooting
+
+| Issue | Fix |
+|-------|-----|
+| `KeyError: 'OPENEI_API_KEY_MIX'` | Confirm `.env` is in the repo root and the key is spelled correctly. |
+| Empty `co2_per_kwh` values for a state/fuel | The Ridge model skips groups with insufficient history; verify the EIA dataset contains more than one data point. |
+| Frontend CORS errors | Ensure the Flask app is running with CORS enabled (already configured via `flask_cors`). |
+
+---
+
+## 8. Next steps
+
+* Automate retraining on a schedule by invoking `pipeline.run_pipeline` from GitHub Actions or a cron job.
+* Extend `pipeline/visualize.py` with more QA plots before publishing new datasets.
+* Version the contents of `runs/` in object storage if the CSVs become too large for Git.
+
+Happy retraining! 🚗⚡️
